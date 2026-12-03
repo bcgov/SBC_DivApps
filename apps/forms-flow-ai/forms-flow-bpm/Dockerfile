@@ -63,6 +63,14 @@ RUN keytool -import -trustcacerts \
     -storepass changeit \
     -noprompt
 
+COPY ca-certs/swisssign-root-2022.crt /tmp/swisssign-root-2022.crt
+RUN keytool -import -trustcacerts \
+    -alias swisssign-root-2022-cert \
+    -file /tmp/swisssign-root-2022.crt \
+    -keystore /opt/java/openjdk/lib/security/cacerts \
+    -storepass changeit \
+    -noprompt
+
 EXPOSE 8080
 # OpenShift has /app in the image, but it's missing when doing local development - Create it when missing
 RUN test ! -d /app && mkdir /app || :
